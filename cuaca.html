@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kondisi Alam - Desa Blendung</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #fff; color: #333; font-size: 16px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #fff; position: fixed; width: 100%; top: 0; z-index: 1000; }
+    .logo img { height: 50px; margin-right: 12px; }
+    .nav a {
+      margin: 0 8px; padding: 8px 22px;
+      border: 2px solid #009432; border-radius: 30px;
+      text-decoration: none; color: #009432; font-weight: bold; font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .nav a.active, .nav a:hover { background: #009432; color: #fff; }
+
+    /* Hero */
+    .wisata-wrapper { position: relative; margin-top: 90px; }
+    .hero { padding: 50px 40px; text-align: center; }
+    .hero h1 { font-size: 50px; margin-bottom: 15px; color: #009432; }
+    .hero p { font-size: 20px; color: #004d99; font-weight: 500; }
+
+    /* Section Kondisi Alam */
+    .kondisi { padding: 60px; }
+    .kondisi h2 { color: #009432; font-size: 28px; margin-bottom: 25px; }
+    .sub-title { font-size: 18px; font-weight: bold; color: #004d99; margin: 20px 0; }
+
+    /* Tabel */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px 15px;
+      text-align: center;
+      font-size: 15px;
+    }
+    th { background: #4a73d9; color: #fff; }
+    tr:nth-child(even) { background: #f9f9f9; }
+
+    /* Footer */
+    .footer {
+      display: flex; justify-content: space-between; align-items: stretch;
+      padding: 0; background: #fff; border-top: 2px solid #eee;
+      position: relative; overflow: hidden; margin-top: 50px;
+    }
+    .footer-left { flex: 1; padding: 60px; z-index: 2; }
+    .btn {
+      background: none; border: 2px solid #009432; padding: 10px 24px;
+      border-radius: 30px; color: #009432; cursor: pointer;
+      margin-bottom: 20px; font-size: 16px; font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background: #009432; color: #fff; transform: scale(1.05); }
+    .sosmed { margin-bottom: 20px; }
+    .sosmed img { width: 40px; margin-right: 10px; vertical-align: middle; transition: transform 0.3s ease, filter 0.3s ease; }
+    .sosmed img:hover { transform: scale(1.2) rotate(8deg); filter: brightness(1.2); }
+    .footer-left p { font-size: 16px; color: #333; line-height: 1.8; }
+    .footer-right { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; }
+    .footer-right img { width: 100%; max-width: 850px; height: 100%; object-fit: fill; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="unnes.png" alt="Logo 1">
+      <img src="pusbang.png" alt="Logo 2">
+      <img src="blendunglogo.png" alt="Logo 3">
+    </div>
+    <nav class="nav">
+      <a href="index.html">BERANDA</a>
+      <a href="profil.html">PROFIL</a>
+      <a href="produk.html">PRODUK</a>
+      <a href="infografis.html">INFOGRAFIS</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="wisata-wrapper">
+    <div class="hero">
+      <h1>KONDISI ALAM</h1>
+      <p>IKLIM, CURAH HUJAN & KONDISI TANAH</p>
+    </div>
+  </section>
+
+  <!-- Kondisi Alam -->
+  <section class="kondisi">
+    <h2>📊 TABEL HARI HUJAN DAN CURAH HUJAN DI KECAMATAN ULUJAMI, 2023</h2>
+    <table>
+      <tr>
+        <th>BULAN</th>
+        <th>HARI HUJAN (hari)</th>
+        <th>CURA H UJAN (mm)</th>
+      </tr>
+      <tr><td>Januari</td><td>19</td><td>323</td></tr>
+      <tr><td>Februari</td><td>25</td><td>843</td></tr>
+      <tr><td>Maret</td><td>21</td><td>409</td></tr>
+      <tr><td>April</td><td>18</td><td>210</td></tr>
+      <tr><td>Mei</td><td>5</td><td>59</td></tr>
+      <tr><td>Juni</td><td>4</td><td>16</td></tr>
+      <tr><td>Juli</td><td>3</td><td>48</td></tr>
+      <tr><td>Agustus</td><td>1</td><td>2</td></tr>
+      <tr><td>September</td><td>-</td><td>-</td></tr>
+      <tr><td>Oktober</td><td>5</td><td>47</td></tr>
+      <tr><td>November</td><td>12</td><td>187</td></tr>
+      <tr><td>Desember</td><td>18</td><td>371</td></tr>
+    </table>
+
+    <h2>🌤️ PENGAMATAN UNSUR IKLIM KABUPATEN PEMALANG, 2023 (BPS, 2024)</h2>
+    <table>
+      <tr>
+        <th>BULAN</th>
+        <th>SUHU (°C)</th>
+        <th>KELEMBAPAN (%)</th>
+        <th>KECEPATAN ANGIN (knots)</th>
+        <th>TEKANAN UDARA (mb)</th>
+      </tr>
+      <tr><td>Januari</td><td>27,50</td><td>83,30</td><td>3,60</td><td>1008,80</td></tr>
+      <tr><td>Februari</td><td>27,00</td><td>85,90</td><td>4,70</td><td>1009,00</td></tr>
+      <tr><td>Maret</td><td>28,00</td><td>81,50</td><td>3,20</td><td>1009,00</td></tr>
+      <tr><td>April</td><td>28,10</td><td>79,30</td><td>2,90</td><td>1009,30</td></tr>
+      <tr><td>Mei</td><td>28,70</td><td>77,20</td><td>3,20</td><td>1008,40</td></tr>
+      <tr><td>Juni</td><td>28,40</td><td>77,80</td><td>3,70</td><td>1010,40</td></tr>
+      <tr><td>Juli</td><td>27,60</td><td>79,80</td><td>4,30</td><td>1011,20</td></tr>
+      <tr><td>Agustus</td><td>27,40</td><td>79,20</td><td>5,30</td><td>1012,00</td></tr>
+      <tr><td>September</td><td>28,00</td><td>69,40</td><td>5,10</td><td>1011,20</td></tr>
+      <tr><td>Oktober</td><td>29,30</td><td>73,20</td><td>4,60</td><td>1010,50</td></tr>
+      <tr><td>November</td><td>29,30</td><td>75,90</td><td>4,30</td><td>1009,70</td></tr>
+      <tr><td>Desember</td><td>29,10</td><td>75,10</td><td>4,60</td><td>1009,20</td></tr>
+    </table>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <button class="btn">Hubungi kami</button>
+      <div class="sosmed">
+        <a href="#"><img src="yt.png"></a>
+        <a href="#"><img src="ig.png"></a>
+        <a href="#"><img src="fb.png"></a>
+        <a href="#"><img src="tw.png"></a>
+      </div>
+      <p>halo@desablendung.co.id <br>DesaBlendung@gmail.com <br>081 123 456 789</p>
+    </div>
+    <div class="footer-right"><img src="foot1.png" alt=""></div>
+  </footer>
+
+</body>
+</html>

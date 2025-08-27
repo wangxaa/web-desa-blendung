@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Desa Blendung</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background: #fff; color: #333; font-size: 16px; }
+
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #fff; position: fixed; width: 100%; top: 0; z-index: 1000; }
+    .logo img { height: 50px; margin-right: 12px; }
+    .nav a {
+      margin: 0 8px; padding: 8px 22px;
+      border: 2px solid #009432; border-radius: 30px;
+      text-decoration: none; color: #009432; font-weight: bold; font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    .nav a.active, .nav a:hover { background: #009432; color: #fff; }
+
+    /* Hero dengan background rawa */
+    .wisata-wrapper {
+      position: relative;
+      background: url(rawa.png) no-repeat center center/cover;
+      margin-top: 90px;
+    }
+    .wisata-wrapper::before,
+    .wisata-wrapper::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 180px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .wisata-wrapper::before {
+      top: 0;
+      background: linear-gradient(to bottom, #fff, transparent);
+    }
+    .wisata-wrapper::after {
+      bottom: 0;
+      background: linear-gradient(to top, #fff, transparent);
+    }
+    .hero {
+      position: relative;
+      padding: 120px 40px 60px 40px;
+      text-align: left;
+      z-index: 2;
+    }
+    .hero h1 { font-size: 70px; margin-bottom: 20px; color: #009432; line-height: 1.2; }
+    .hero p { font-size: 22px; color: #004d99; font-weight: 500; }
+
+    /* Konten Profil */
+    .profil { padding: 100px 60px 40px; text-align: center; }
+    .profil h2 { color: #009432; margin-bottom: 20px; font-size: 35px; }
+    .profil p { color: #004d99; font-size: 16px; line-height: 1.7; }
+
+    /* Card Section */
+    .cards { display: flex; flex-direction: column; gap: 50px; padding: 40px 60px; }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+    .card:nth-child(even) { flex-direction: row-reverse; }
+    .card-text { flex: 1; min-width: 250px; }
+    .card-text h3 { color: #009432; font-size: 35px; margin-bottom: 10px; }
+    .card-text p { font-size: 20px; line-height: 1.6; color: #004d99; text-align: justify; }
+    .card-img { flex: 1; min-width: 250px; }
+    .card-img img { width: 100%; border-radius: 10px; }
+
+    /* Hero Hutan Mangrove */
+    .mangrove-hero { text-align: center; padding: 60px; }
+    .mangrove-hero h2 { color: #009432; font-size: 24px; margin-bottom: 10px; }
+    .mangrove-hero p { color: #004d99; font-size: 14px; margin-bottom: 30px; }
+    .mangrove-hero img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 10px; }
+
+    /* Card Mangrove Section */
+    .mangrove-cards { display: flex; flex-direction: column; gap: 40px; padding: 40px 60px; }
+    .mangrove-row { display: flex; gap: 20px; flex-wrap: wrap; }
+    .mangrove-row img { width: 300px; height: 350px; object-fit: cover; border-radius: 10px; }
+    .mangrove-text { flex: 1; }
+    .mangrove-text h3 { color: #009432; font-size: 35px; margin-bottom: 10px; }
+    .mangrove-text p { font-size: 20px; line-height: 1.6; color: #004d99; text-align: justify; }
+
+    /* Video Section */
+    .video-section {
+      display: flex; justify-content: center; align-items: flex-start; gap: 40px;
+      padding: 80px 60px; flex-wrap: wrap;
+    }
+    .video-text, .video-preview {
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 30px; flex: 1; min-width: 300px;
+    }
+    .video-text h2 { font-size: 22px; color: #009432; margin-bottom: 15px; }
+    .video-text p { font-size: 16px; color: #004d99; line-height: 1.7; text-align: justify; }
+    .video-link {
+      display: inline-block; margin-top: 15px; font-size: 14px;
+      text-decoration: none; color: #009432;
+    }
+    .video-preview img { width: 100%; border-radius: 10px; transition: transform 0.3s ease; }
+    .video-preview img:hover { transform: scale(1.03); }
+
+    /* Cards */
+    .cards { display: flex; flex-direction: column; gap: 50px; padding: 40px 60px; }
+    .card {
+      display: flex; align-items: center; gap: 30px; flex-wrap: wrap;
+      background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 20px;
+    }
+    .card:nth-child(even) { flex-direction: row-reverse; }
+    .card-text { flex: 1; min-width: 250px; }
+    .card-text h3 { color: #009432; font-size: 35px; margin-bottom: 10px; }
+    .card-text p { font-size: 20px; line-height: 1.6; color: #004d99; text-align: justify; }
+    .card-text a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background: #009432; color: #fff; border-radius: 25px;
+      font-size: 16px; text-decoration: none; font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .card-text a:hover { background: #007a2c; transform: scale(1.05); }
+    .card-img { flex: 1; min-width: 250px; }
+    .card-img img { width: 100%; border-radius: 10px; }
+
+    /* Footer */
+    .footer {
+      display: flex; justify-content: space-between; align-items: stretch;
+      padding: 0; background: #fff; border-top: 2px solid #eee;
+      position: relative; overflow: hidden; margin-top: 50px;
+    }
+    .footer-left { flex: 1; padding: 60px; z-index: 2; }
+    .btn {
+      background: none; border: 2px solid #009432; padding: 10px 24px;
+      border-radius: 30px; color: #009432; cursor: pointer;
+      margin-bottom: 20px; font-size: 16px; font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .btn:hover { background: #009432; color: #fff; transform: scale(1.05); }
+    .sosmed { margin-bottom: 20px; }
+    .sosmed img { width: 40px; margin-right: 10px; vertical-align: middle; transition: transform 0.3s ease, filter 0.3s ease; }
+    .sosmed img:hover { transform: scale(1.2) rotate(8deg); filter: brightness(1.2); }
+    .footer-left p { font-size: 16px; color: #333; line-height: 1.8; }
+    .footer-right { flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; }
+    .footer-right img { width: 100%; max-width: 850px; height: 100%; object-fit: fill; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="unnes.png" alt="Logo 1">
+      <img src="pusbang.png" alt="Logo 2">
+      <img src="blendunglogo.png" alt="Logo 3">
+    </div>
+    <nav class="nav">
+      <a href="index.html">BERANDA</a>
+      <a href="profil.html" class="active">PROFIL</a>
+      <a href="produk.html">PRODUK</a>
+      <a href="infografis.html">INFOGRAFIS</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="wisata-wrapper">
+    <div class="hero">
+      <h1>DESA<br>BLENDUNG</h1>
+      <p>WISATA DENGAN SISA RASA RINDU KEINDAHAN CERITA</p>
+    </div>
+  </section>
+
+  <!-- Profil -->
+  <section class="profil">
+    <h2>PROFIL DESA BLENDUNG</h2>
+    <p>
+      Desa Blendung merupakan salah satu desa di Kecamatan Ulujami, Kabupaten Pemalang, Jawa Tengah. 
+      Desa ini memiliki potensi wisata alam, kebudayaan, serta ekonomi kreatif yang terus dikembangkan 
+      bersama masyarakat. Dengan semangat gotong royong, Desa Blendung berkomitmen membangun desa yang 
+      mandiri, inovatif, dan sejahtera.
+    </p>
+  </section>
+
+  <!-- Cards Sejarah -->
+  <section class="cards">
+    <div class="card">
+      <div class="card-text"><h3>Dahulu,</h3><p>Desa Blendung dikenal dengan pesona wisata pesisirnya yang indah dengan harga tiket yang sangat terjangkau, terutama Pantai Kramatsari yang menjadi tujuan rekreasi warga sekitar.</p></div>
+      <div class="card-img"><img src="dahulu.png" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="card-text"><h3>Namun, sejak 2022</h3><p>kawasan wisata seluas 6,5 hektare ini perlahan hilang akibat abrasi dan banjir rob. Banyak fasilitas rusak dan aktivitas wisata berhenti, menjadikan pantai yang dulu ramai kini sunyi. </p></div>
+      <div class="card-img"><img src="namun.png" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="card-text"><h3>Melalui revitalisasi tersebut,</h3><p>Desa diharapkan mampu menekan potensi bencana sambil membangun fondasi ekonomi yang lebih kokoh bagi warganya.</p></div>
+      <div class="card-img"><img src="melalui.png" alt=""></div>
+    </div>
+    <div class="card">
+      <div class="card-text"><h3>Kondisi ini</h3><p>memberi peluang bagi desa untuk merancang revitalisasi wisata berbasis lingkungan melalui reboisasi mangrove, pembangunan tanggul, dan perbaikan infrastruktur.</p></div>
+      <div class="card-img"><img src="kondisi.png" alt=""></div>
+    </div>
+  </section>
+
+  <!-- Hero Mangrove -->
+  <section class="mangrove-hero">
+    <h2>HUTAN MANGROVE BLENDUNG</h2>
+    <p>SEBAGAI POTENSI ECO - EDU - WISATA MANGROVE DESA BLENDUNG</p>
+    <img src="mangrove-hero.png" alt="">
+  </section>
+
+  <!-- Card Mangrove -->
+  <section class="mangrove-cards">
+    <div class="mangrove-row">
+      <img src="m1.png"><img src="m2.png">
+      <div class="mangrove-text"><h3>Hutan Mangrove</h3><p>Hutan mangrove berperan penting melindungi pantai dari abrasi sekaligus menjadi habitat berbagai spesies. Nilai ekologis mangrove juga memiliki potensi wisata melalui konsep Eco-Edu-Wisata yang menggabungkan rekreasi, edukasi, dan konservasi, seperti penanaman mangrove, trekking, dan observasi fauna.</p></div>
+    </div>
+    <div class="mangrove-row">
+      <div class="mangrove-text"><h3>Desa Blendung</h3><p>Desa Blendung dengan garis pantai luas, ekosistem mangrove terjaga, serta masyarakat yang akrab dengan aktivitas pesisir berpotensi dikembangkan sebagai destinasi ekowisata unggulan Jawa Tengah melalui pengelolaan berkelanjutan.</p></div>
+      <img src="m3.png"><img src="m4.png">
+    </div>
+  </section>
+
+  <!-- Video Profil -->
+  <section class="video-section">
+    <div class="video-text">
+      <h2>VIDEO PROFIL DESA BLENDUNG</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit...</p>
+      <a href="https://www.youtube.com/watch?v=ASDFGI234YTBLENDUNGYESLAJ" target="_blank" class="video-link">
+        LINK YT HTTPS://ASDFGI234YTBLENDUNGYESLAJ
+      </a>
+    </div>
+    <div class="video-preview">
+      <a href="https://www.youtube.com/watch?v=ASDFGI234YTBLENDUNGYESLAJ" target="_blank">
+        <img src="video-thumbnail.png" alt="Video Profil Desa Blendung">
+      </a>
+    </div>
+  </section>
+
+  <!-- Kondisi Alam (1 Card saja) -->
+  <section class="cards">
+    <div class="card">
+      <div class="card-text">
+        <h3>Kondisi Alam Desa Blendung</h3>
+        <p>
+          Wilayah Desa Blendung didominasi oleh lahan pesisir dengan hamparan pantai, tambak, dan hutan mangrove. 
+          Keanekaragaman hayati laut, burung pesisir, serta tanaman bakau menjadi ciri khas ekosistem desa ini. 
+          Namun, potensi ini juga diiringi tantangan berupa abrasi, banjir rob, dan perubahan iklim.
+        </p>
+        <a href="cuaca.html" target="_blank">Lihat Data Cuaca</a>
+      </div>
+      <div class="card-img">
+        <img src="cuaca.png" alt="Kondisi Alam Desa">
+      </div>
+    </div>
+  </section> 
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-left">
+      <button class="btn">Hubungi kami</button>
+      <div class="sosmed">
+        <a href="#"><img src="yt.png"></a>
+        <a href="#"><img src="ig.png"></a>
+        <a href="#"><img src="fb.png"></a>
+        <a href="#"><img src="tw.png"></a>
+      </div>
+      <p>halo@desablendung.co.id <br>DesaBlendung@gmail.com <br>081 123 456 789</p>
+    </div>
+    <div class="footer-right"><img src="foot1.png" alt=""></div>
+  </footer>
+
+</body>
+</html>
